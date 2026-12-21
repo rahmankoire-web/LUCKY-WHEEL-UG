@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Player Dashboard | Lucky Spin UGX</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#080b12;color:white;line-height:1.6}
+:root{--gold:#f5c451;--panel:#151c2b;--muted:#aab2c2}
+a{text-decoration:none;color:inherit}
+header{background:#101725;padding:18px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;border-bottom:1px solid #303849}
+.logo{font-size:21px;font-weight:900;color:var(--gold)}
+nav{display:flex;gap:20px;flex-wrap:wrap;align-items:center}
+nav a{font-size:14px;color:#e0e4ec}
+nav a:hover{color:var(--gold)}
+main{max-width:1150px;margin:35px auto;padding:0 18px}
+h1,h2{color:var(--gold)}
+.welcome{margin-bottom:28px}
+.welcome p,.muted{color:var(--muted)}
+.balance{background:linear-gradient(120deg,#493416,#171a25 75%);border:1px solid #80602c;border-radius:18px;padding:30px;margin-bottom:25px}
+.balance small{color:#e4d1a9}
+.balance h2{font-size:clamp(30px,6vw,45px);margin:8px 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:17px;margin-bottom:25px}
+.stat,.panel{background:var(--panel);border:1px solid #303849;border-radius:14px;padding:22px}
+.stat p{color:var(--muted);font-size:14px}
+.stat strong{font-size:25px;color:white}
+.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-bottom:25px}
+.action{display:block;background:#182337;border:1px solid #39465c;padding:20px;border-radius:13px;text-align:center}
+.action:hover{border-color:var(--gold);transform:translateY(-2px)}
+.action span{display:block;font-size:28px;margin-bottom:7px}
+.action strong{color:var(--gold)}
+.panel{margin-bottom:25px;overflow-x:auto}
+.panel h2{margin-bottom:15px}
+table{width:100%;border-collapse:collapse;min-width:450px}
+th,td{text-align:left;padding:13px;border-bottom:1px solid #303849}
+th{color:var(--gold)}
+.empty{color:var(--muted);padding:15px 0}
+footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
+@media(max-width:650px){
+ header{display:block}
+ nav{margin-top:15px;gap:14px}
+ .stats{grid-template-columns:1fr}
+ .actions{grid-template-columns:1fr}
+ main{margin-top:25px}
+}
+</style>
+</head>
+<body>
+
+<header>
+<a class="logo" href="/">LUCKY SPIN UGX</a>
+<nav>
+<a href="/">Home</a>
+<a href="{{ url('/dashboard') }}">Dashboard</a>
+<a href="{{ url('/history') }}">Spin History</a>
+<a href="{{ url('/profile') }}">My Profile</a>
+<a href="{{ url('/withdrawals') }}">Withdrawals</a>
+<form method="POST" action="{{ url('/logout') }}">
+@csrf
+<button type="submit" style="background:none;border:0;color:#f5c451;cursor:pointer;font-size:14px">Logout</button>
+</form>
+</nav>
+</header>
+
+<main>
+<section class="welcome">
+<h1>Welcome, {{ auth()->user()->name }}!</h1>
+<p>Your Lucky Spin UGX player dashboard.</p>
+</section>
+
+<section class="balance">
+<small>YOUR VIRTUAL WALLET BALANCE</small>
+<h2>UGX {{ number_format(auth()->user()->virtual_balance ?? 0) }}</h2>
+<small>Demo credits only — no real-money value.</small>
+</section>
+
+<section class="stats">
+<div class="stat">
+<p>Total Spins</p>
+<strong>{{ number_format($totalSpins ?? 0) }}</strong>
+</div>
+<div class="stat">
+<p>Total Virtual Rewards</p>
+<strong>UGX {{ number_format($totalRewards ?? 0) }}</strong>
+</div>
+<div class="stat">
+<p>Total Virtual Credits Spent</p>
+<strong>UGX {{ number_format($totalSpent ?? 0) }}</strong>
+</div>
+</section>
+
+<h2 style="margin-bottom:15px">Quick Access</h2>
+<section class="actions">
+<a class="action" href="{{ url('/spin') }}">
+<span>🎡</span><strong>Spin Game</strong>
+<p class="muted">Open the game</p>
+</a>
+<a class="action" href="{{ url('/history') }}">
+<span>📊</span><strong>Spin History</strong>
+<p class="muted">View your game records</p>
+</a>
+<a class="action" href="{{ url('/profile') }}">
+<span>👤</span><strong>My Profile</strong>
+<p class="muted">Manage your account</p>
+</a>
+<a class="action" href="{{ url('/withdrawals') }}">
+<span>💰</span><strong>Virtual Withdrawals</strong>
+<p class="muted">View demo withdrawal requests</p>
+</a>
+<a class="action" href="{{ url('/#features') }}">
+<span>⭐</span><strong>Game Features</strong>
+<p class="muted">Explore Lucky Spin</p>
+</a>
+<a class="action" href="{{ url('/') }}">
+<span>🏠</span><strong>Website Home</strong>
+<p class="muted">Return to homepage</p>
+</a>
+</section>
+
+<section class="panel">
+<h2>Recent Spin Activity</h2>
+@if(isset($recentSpins) && $recentSpins->count())
+<div style="overflow-x:auto">
+<table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Spin Cost</th>
+<th>Virtual Reward</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+@foreach($recentSpins as $spin)
+<tr>
+<td>{{ $spin->created_at?->format('d M Y') }}</td>
+<td>UGX {{ number_format($spin->spin_cost ?? 0) }}</td>
+<td>UGX {{ number_format($spin->reward ?? 0) }}</td>
+<td>{{ $spin->result ?? 'Completed' }}</td>
+</tr>
+@endforeach
+</tbody>
+</table>
+</div>
+@else
+<p class="empty">You have no recent spins yet. Visit the game to get started.</p>
+@endif
+<p style="margin-top:18px"><a href="{{ url('/history') }}" style="color:#f5c451">View all spin history →</a></p>
+</section>
+</main>
+
+<footer>
+Lucky Spin UGX © {{ date('Y') }}. Virtual demo credits only.
+</footer>
+</body>
+</html>

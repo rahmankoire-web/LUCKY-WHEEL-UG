@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Login - Lucky Spin UGX</title>
+<style>
+body{background:#10133e;color:white;font-family:Arial;padding:20px}
+.box{max-width:420px;margin:45px auto;background:#ffffff18;padding:25px;border-radius:18px}
+h1{color:#ffd52a;text-align:center}
+input{width:100%;padding:14px;margin:10px 0;box-sizing:border-box;border:0;border-radius:8px}
+button{width:100%;padding:15px;background:#ffca28;border:0;border-radius:8px;font-weight:bold}
+a{color:#ffda42}.error{color:#ff9999}
+</style>
+</head>
+<body>
+<div class="box">
+<h1>👑 Welcome Back</h1>
+
+@if($errors->any())
+<div class="error">
+@foreach($errors->all() as $error)
+<p>{{ $error }}</p>
+@endforeach
+</div>
+@endif
+
+<form method="POST" action="/login">
+@csrf
+<input type="email" name="email" placeholder="Email address" required>
+<input type="password" name="password" placeholder="Password" required>
+<button type="submit">LOGIN</button>
+</form>
+
+<p>New player? <a href="/register">Register here</a></p>
+<a href="/">Back to homepage</a>
+</div>
+</body>
+</html>
