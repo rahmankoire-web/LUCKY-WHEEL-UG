@@ -24,9 +24,9 @@ COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
 
 COPY . .
 RUN touch database/database.sqlite
-RUN php artisan migrate --force
 
 RUN composer install --no-dev --optimize-autoloader --no-interaction
+RUN php artisan migrate --force
 
 RUN chown -R www-data:www-data storage bootstrap/cache
 
