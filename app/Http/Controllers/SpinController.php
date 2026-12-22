@@ -46,9 +46,7 @@ class SpinController extends Controller
             });
 
             if ($result === null) {
-                return response()->json([
-                    'message' => 'Insufficient virtual credits.'
-                ], 422);
+                return redirect()->back()->with('message', 'Insufficient virtual credits.');
             }
 
             $balance = $result;
@@ -57,9 +55,7 @@ class SpinController extends Controller
                 ->get('demo_balance', 10000);
 
             if ($balance < $cost) {
-                return response()->json([
-                    'message' => 'Insufficient virtual credits.'
-                ], 422);
+                return redirect()->back()->with('message', 'Insufficient virtual credits.');
             }
 
             $balance = $balance - $cost + $reward;
@@ -67,11 +63,6 @@ class SpinController extends Controller
             $request->session()->put('demo_balance', $balance);
         }
 
-        return response()->json([
-            'success' => true,
-            'reward' => $reward,
-            'balance' => $balance,
-            'message' => 'You won UGX ' . number_format($reward)
-        ]);
+        return redirect()->back()->with('message', 'You won UGX ' . number_format($reward))->with('spin_reward', $reward);
     }
 }
