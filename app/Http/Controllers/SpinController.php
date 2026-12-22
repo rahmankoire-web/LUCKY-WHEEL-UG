@@ -3,6 +3,11 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 class SpinController extends Controller
 {
+    public function play(Request $request)
+    {
+        return $this->spin($request);
+    }
+
     public function spin(Request $request)
     {
         $bet = (int) $request->input('bet_amount', 1000);
