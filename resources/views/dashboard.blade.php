@@ -62,13 +62,13 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
 <div style="text-align:center;margin:12px 0;">
 <label style="color:#fbbf24;font-weight:bold;">PLACE YOUR BET</label><br>
 <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:8px;">
-<label><input type="radio" name="bet_amount" value="500"> 500</label>
-<label><input type="radio" name="bet_amount" value="1000" checked> 1,000</label>
-<label><input type="radio" name="bet_amount" value="2000"> 2,000</label>
-<label><input type="radio" name="bet_amount" value="5000"> 5,000</label>
-<label><input type="radio" name="bet_amount" value="10000"> 10,000</label>
+<label><input type="radio" name="bet_choice" value="500" onclick="document.getElementById('bet_hidden').value=500"> 500</label>
+<label><input type="radio" name="bet_choice" value="1000" checked onclick="document.getElementById('bet_hidden').value=1000"> 1,000</label>
+<label><input type="radio" name="bet_choice" value="2000" onclick="document.getElementById('bet_hidden').value=2000"> 2,000</label>
+<label><input type="radio" name="bet_choice" value="5000" onclick="document.getElementById('bet_hidden').value=5000"> 5,000</label>
+<label><input type="radio" name="bet_choice" value="10000" onclick="document.getElementById('bet_hidden').value=10000"> 10,000</label>
 </div>
-<input type="number" name="bet_amount_custom" placeholder="Or custom bet" min="100" style="margin-top:8px;padding:8px;border-radius:8px;width:180px;text-align:center;" oninput="if(this.value){document.querySelectorAll('input[name=bet_amount]').forEach(r=>r.checked=false);var h=document.getElementById('bet_hidden'); if(h) h.value=this.value;}">
+<input type="number" name="bet_amount_custom" placeholder="Or custom bet" min="100" style="margin-top:8px;padding:8px;border-radius:8px;width:180px;text-align:center;" oninput="if(this.value){document.querySelectorAll('input[name=bet_choice]').forEach(r=>r.checked=false);var h=document.getElementById('bet_hidden'); if(h) h.value=this.value;}">
 <input type="hidden" id="bet_hidden" name="bet_amount" value="1000">
 </div>
 </form>
