@@ -154,33 +154,7 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
 Lucky Spin UGX © {{ date('Y') }}. Virtual demo credits only.
 </footer>
 
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-  document.querySelectorAll('form[action*="spin"]').forEach(function(form) {
-    form.addEventListener('submit', function(e) {
-      e.preventDefault();
-      var btn = form.querySelector('button');
-      if (btn) btn.disabled = true;
-      fetch(form.action, {
-        method: 'POST',
-        headers: {'X-Requested-With': 'XMLHttpRequest', 'Accept': 'application/json'},
-        body: new FormData(form)
-      })
-      .then(r => r.json())
-      .then(data => {
-        if (btn) btn.disabled = false;
-        if (data.balance !== undefined) {
-          document.querySelectorAll('[data-balance], #balance, .balance').forEach(el => { el.textContent = data.balance; });
-          var balEl = document.body.innerHTML.includes('UGX') ? null : null;
-        }
-        alert(data.message || 'Spin done! Balance: ' + data.balance);
-        location.reload();
-      })
-      .catch(() => { form.submit(); });
-    });
-  });
-});
-</script>
+
 
 </body>
 </html>
