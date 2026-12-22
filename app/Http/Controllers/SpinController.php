@@ -11,7 +11,7 @@ class SpinController extends Controller
 {
     public function index()
     {
-        $balance = (int) session('demo_balance', 10000);
+        $balance = (int) (auth()->user()->virtual_balance ?? session('demo_balance', 10000));
         return view('game', ['balance' => $balance]);
     }
     public function play(Request $request)
@@ -40,6 +40,7 @@ class SpinController extends Controller
         $payout = (int) ($bet * $mult);
         $balance += $payout;
         session(['demo_balance' => $balance]);
+        if (auth()->check()) { auth()->user()->update(['virtual_balance' => $balance]); }
         SpinRecord::create(['user_id' => Auth::id() ?? 1, 'spin_cost' => $bet, 'reward' => $payout, 'result' => $payout > 0 ? 'Win' : 'Loss']);
         if ($mult == 0) {
             $msg = "You lost UGX " . number_format($bet) . ". Try again!";
