@@ -1,68 +1,38 @@
 <?php
-
 namespace App\Http\Controllers;
-
-use App\Models\SpinRecord;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\DB;
-use App\Models\User;
-
 class SpinController extends Controller
 {
-    public function play(Request $request)
+    public function spin(Request $request)
     {
-        $cost = 100;
-
-        $prizes = [
-            0, 50, 100, 200, 500, 1000
-        ];
-
-        $reward = $prizes[random_int(0, count($prizes) - 1)];
-
-        if (Auth::check()) {
-            $result = DB::transaction(function () use ($cost, $reward) {
-                $user = User::whereKey(Auth::id())
-                    ->lockForUpdate()
-                    ->firstOrFail();
-
-                if ($user->virtual_balance < $cost) {
-                    return null;
-                }
-
-                $user->virtual_balance =
-                    $user->virtual_balance - $cost + $reward;
-
-                $user->save();
-
-                SpinRecord::create([
-                    'user_id' => $user->id,
-                    'spin_cost' => $cost,
-                    'reward' => $reward,
-                    'result' => 'UGX ' . $reward,
-                ]);
-
-                return $user->virtual_balance;
-            });
-
-            if ($result === null) {
-                return redirect()->back()->with('message', 'Insufficient virtual credits.');
-            }
-
-            $balance = $result;
-        } else {
-            $balance = (int) $request->session()
-                ->get('demo_balance', 10000);
-
-            if ($balance < $cost) {
-                return redirect()->back()->with('message', 'Insufficient virtual credits.');
-            }
-
-            $balance = $balance - $cost + $reward;
-
-            $request->session()->put('demo_balance', $balance);
+        $bet = (int) $request->input('bet_amount', 1000);
+        $bet = max(100, min($bet, 100000));
+        $balance = (int) session('demo_balance', 10000);
+        if ($balance < $bet) {
+            return redirect()->back()->with('message', 'Insufficient virtual credits. Lower your bet.');
         }
-
-        return redirect()->back()->with('message', 'You won UGX ' . number_format($reward))->with('spin_reward', $reward);
+        // Take stake first - like real games
+        $balance -= $bet;
+        // Weighted outcomes - mostly losing, like real money games
+        $roll = rand(1, 100);
+        if ($roll <= 50) { $mult = 0; }
+        elseif ($roll <= 70) { $mult = 0.5; }
+        elseif ($roll <= 85) { $mult = 1; }
+        elseif ($roll <= 95) { $mult = 2; }
+        elseif ($roll <= 99) { $mult = 5; }
+        else { $mult = 10; }
+        $payout = (int) ($bet * $mult);
+        $balance += $payout;
+        session(['demo_balance' => $balance]);
+        if ($mult == 0) {
+            $msg = "You lost UGX " . number_format($bet) . ". Try again!";
+        } elseif ($mult < 1) {
+            $msg = "Small win! You got back UGX " . number_format($payout) . " from your UGX " . number_format($bet) . " bet.";
+        } elseif ($mult == 1) {
+            $msg = "You got your bet back! UGX " . number_format($payout) . ".";
+        } else {
+            $msg = "BIG WIN! You won UGX " . number_format($payout) . " from a UGX " . number_format($bet) . " bet! (" . $mult . "x)";
+        }
+        return redirect()->back()->with('message', $msg)->with('spin_reward', $payout)->with('spin_bet', $bet)->with('spin_mult', $mult);
     }
 }
