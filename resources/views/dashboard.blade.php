@@ -183,4 +183,3 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
 <form method="POST" action="{{ url('/logout') }}">
 @csrf
 <button type="submit" style="background:none;border:0;color:#f5c451;cursor:pointer;font-size:14px">Logout</button>
-
