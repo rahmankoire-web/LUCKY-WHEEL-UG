@@ -114,6 +114,26 @@ UGX {{ number_format(auth()->check() ? auth()->user()->virtual_balance : session
 </div>
 </div>
 
+<div style="text-align:center;margin:14px 0;">
+<div style="color:#fbbf24;font-weight:bold;letter-spacing:1px;margin-bottom:8px;">PLACE YOUR BET</div>
+<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+<button type="button" class="bet-btn" onclick="setBet(500,this)" style="padding:10px 14px;border:2px solid #fbbf24;border-radius:10px;background:#1a1a1a;color:#fff;font-weight:bold;cursor:pointer;">UGX 500</button>
+<button type="button" class="bet-btn" onclick="setBet(1000,this)" style="padding:10px 14px;border:2px solid #fbbf24;border-radius:10px;background:#fbbf24;color:#000;font-weight:bold;cursor:pointer;">UGX 1,000</button>
+<button type="button" class="bet-btn" onclick="setBet(2000,this)" style="padding:10px 14px;border:2px solid #fbbf24;border-radius:10px;background:#1a1a1a;color:#fff;font-weight:bold;cursor:pointer;">UGX 2,000</button>
+<button type="button" class="bet-btn" onclick="setBet(5000,this)" style="padding:10px 14px;border:2px solid #fbbf24;border-radius:10px;background:#1a1a1a;color:#fff;font-weight:bold;cursor:pointer;">UGX 5,000</button>
+<button type="button" class="bet-btn" onclick="setBet(10000,this)" style="padding:10px 14px;border:2px solid #fbbf24;border-radius:10px;background:#1a1a1a;color:#fff;font-weight:bold;cursor:pointer;">UGX 10,000</button>
+</div>
+<div id="bet-display" style="margin-top:8px;color:#fff;font-size:14px;">Selected Bet: <b style="color:#fbbf24;">UGX 1,000</b></div>
+<input type="hidden" id="bet_hidden" name="bet_amount" value="1000">
+<script>
+function setBet(amount, btn){
+  document.getElementById('bet_hidden').value = amount;
+  document.getElementById('bet-display').innerHTML = 'Selected Bet: <b style="color:#fbbf24;">UGX ' + amount.toLocaleString() + '</b>';
+  document.querySelectorAll('.bet-btn').forEach(b => { b.style.background='#1a1a1a'; b.style.color='#fff'; });
+  btn.style.background='#fbbf24'; btn.style.color='#000';
+}
+</script>
+</div>
 <button id="spinButton" onclick="spin()">🎯 SPIN NOW</button>
 
 <div id="message">

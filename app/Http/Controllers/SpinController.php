@@ -1,4 +1,12 @@
 <?php
+use App
+        // Save to Spin History so it tabulates on Dashboard
+        SpinRecord::create([
+            'user_id' => $user->id,
+            'spin_cost' => $bet,
+            'reward' => $payout,
+            'result' => $payout > 0 ? 'Win' : 'Loss',
+        ]);\Models\SpinRecord;
 namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 class SpinController extends Controller
