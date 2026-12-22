@@ -16,19 +16,19 @@ header{height:78px;padding:0 7%;display:flex;align-items:center;justify-content:
 .logo{font-size:22px;font-weight:900;color:var(--gold);letter-spacing:1px}
 .logo span{color:white}
 nav{display:flex;align-items:center;gap:27px}
-nav a{font-size:14px;color:#d7dbe4}
+nav a{font-size:14px;color:#D1FAE5}
 nav a:hover{color:var(--gold)}
 .nav-button,.primary{background:linear-gradient(135deg,#ffda75,#d99a22);color:#17120a!important;padding:12px 21px;border-radius:8px;font-weight:800}
 .secondary{border:1px solid var(--gold);color:var(--gold);padding:11px 21px;border-radius:8px;font-weight:bold}
 .menu{display:none;background:none;border:0;color:white;font-size:27px}
-.hero{min-height:590px;padding:75px 7%;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:35px;background:radial-gradient(ellipse at 75% 45%,#403016 0%,#171522 30%,#080b12 72%)}
-.tag{display:inline-block;border:1px solid #8e6b2d;color:var(--gold);padding:7px 13px;border-radius:30px;font-size:12px;letter-spacing:1.5px;margin-bottom:22px}
+.hero{min-height:590px;padding:75px 7%;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:35px;background:radial-gradient(ellipse at 75% 45%,#064E3B 0%,#041F1A 30%,#080b12 72%)}
+.tag{display:inline-block;border:1px solid #34D399;color:var(--gold);padding:7px 13px;border-radius:30px;font-size:12px;letter-spacing:1.5px;margin-bottom:22px}
 .hero h1{font-size:clamp(40px,6vw,70px);line-height:1.08;max-width:680px;margin-bottom:22px}
 .hero h1 span{color:var(--gold)}
 .hero p{color:var(--muted);font-size:17px;max-width:550px;margin-bottom:30px}
 .actions{display:flex;gap:14px;flex-wrap:wrap}
 .wheel-area{display:flex;justify-content:center;align-items:center;min-height:350px}
-.wheel{width:min(330px,75vw);aspect-ratio:1;border-radius:50%;border:12px solid #dba637;box-shadow:0 0 0 8px #4c3719,0 0 65px #d99a2250;position:relative;background:conic-gradient(#b77b20 0deg 45deg,#202b42 45deg 90deg,#dba637 90deg 135deg,#182237 135deg 180deg,#b77b20 180deg 225deg,#202b42 225deg 270deg,#dba637 270deg 315deg,#182237 315deg 360deg);animation:float 4s ease-in-out infinite}
+.wheel{width:min(330px,75vw);aspect-ratio:1;border-radius:50%;border:12px solid #dba637;box-shadow:0 0 0 8px #065F46,0 0 65px #d99a2250;position:relative;background:conic-gradient(#b77b20 0deg 45deg,#202b42 45deg 90deg,#dba637 90deg 135deg,#182237 135deg 180deg,#b77b20 180deg 225deg,#202b42 225deg 270deg,#dba637 270deg 315deg,#182237 315deg 360deg);animation:float 4s ease-in-out infinite}
 .wheel:before{content:"LUCKY";position:absolute;inset:34%;border-radius:50%;background:#101725;border:5px solid #f5c451;display:flex;align-items:center;justify-content:center;color:#f5c451;font-size:22px;font-weight:900}
 .wheel:after{content:"▼";position:absolute;top:-27px;left:calc(50% - 15px);color:#fff;font-size:32px;text-shadow:0 2px 10px #000}
 @keyframes float{50%{transform:translateY(-12px) rotate(5deg)}}
@@ -38,14 +38,14 @@ nav a:hover{color:var(--gold)}
 .section-title h2 span{color:var(--gold)}
 .section-title p{color:var(--muted)}
 .features{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.feature{background:linear-gradient(145deg,#192235,#101520);border:1px solid #303849;border-radius:15px;padding:28px}
+.feature{background:linear-gradient(145deg,#052E22,#02110D);border:1px solid #303849;border-radius:15px;padding:28px}
 .feature .symbol{font-size:35px;margin-bottom:15px}
 .feature h3{color:var(--gold);margin-bottom:10px}
 .feature p{color:var(--muted);font-size:14px}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .step{background:#141a27;border-radius:13px;padding:25px;text-align:center;border:1px solid #303849}
 .number{width:43px;height:43px;margin:0 auto 15px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:#17120a;font-weight:900}
-.cta{margin:0 7% 80px;padding:55px 25px;text-align:center;background:linear-gradient(120deg,#5c4019,#1b1a20 70%);border:1px solid #82602a;border-radius:20px}
+.cta{margin:0 7% 80px;padding:55px 25px;text-align:center;background:linear-gradient(120deg,#064E3B,#022C22 70%);border:1px solid #10B981;border-radius:20px}
 .cta h2{font-size:32px;margin-bottom:12px}
 .cta p{color:#e0d5c1;margin-bottom:25px}
 footer{padding:35px 7%;background:#0d111c;border-top:1px solid #282b35;color:var(--muted);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13px}
