@@ -25,7 +25,34 @@ function setBet(amount, btn){
 
 <main>
 <section class="welcome">
-<h1>Welcome, {{ auth()->user()->name }}!</h1>
+<h1>Welcome
+<!-- REFERRAL BOX -->
+<div style="background:#FFF3CD;border:2px dashed #FFB300;border-radius:12px;padding:14px;margin:12px 0;text-align:center;">
+<b>Invite Friends & Earn</b><br><small>Share your link, get rewarded in demo credits</small><br><br>
+<input id="refLink" readonly value="" style="width:100%;padding:8px;border-radius:8px;border:1px solid #ccc;text-align:center;"><br><br>
+<button onclick="copyRef()" style="background:#FFB300;border:none;padding:10px 16px;border-radius:20px;font-weight:bold;width:100%;margin-bottom:8px;">Copy Link</button>
+<button onclick="shareWhatsApp('group')" style="background:#25D366;color:white;border:none;padding:12px 16px;border-radius:20px;font-weight:bold;width:100%;margin-bottom:8px;">Share to WhatsApp GROUP - Earn UGX 15,000</button>
+<button onclick="shareWhatsApp('friend')" style="background:#075E54;color:white;border:none;padding:12px 16px;border-radius:20px;font-weight:bold;width:100%;">Share to FRIEND - Earn UGX 5,000</button>
+<p style="font-size:12px;color:#666;margin-top:8px;">Your code: {{ strtoupper(preg_replace('/[^A-Z0-9]/','', auth()->user()->name ?? 'PLAYER')) }}123 | Demo credits only</p>
+</div>
+<script>
+let myName = "{{ auth()->user()->name ?? 'PLAYER' }}";
+let cleanName = myName.toUpperCase().replace(/[^A-Z0-9]/g,'');
+let myCode = cleanName + '123';
+let myLink = window.location.origin + '/?ref=' + myCode;
+document.getElementById('refLink').value = myLink;
+let params = new URLSearchParams(window.location.search);
+if(params.get('ref')){localStorage.setItem('referred_by', params.get('ref'));}
+function copyRef(){navigator.clipboard.writeText(document.getElementById('refLink').value); alert('Link copied!');}
+function shareWhatsApp(type){
+let link=document.getElementById('refLink').value;
+let reward=type==='group'?'15,000':'5,000';
+let text=type==='group' ? 'Hey group! Join me on Lucky Wheels UG demo! '+link : 'Hey! Join me on Lucky Wheels UG demo! '+link;
+alert('You earned UGX '+reward+' demo credits!');
+window.open('https://wa.me/?text='+encodeURIComponent(text));
+}
+</script>
+, {{ auth()->user()->name }}!</h1>
 <p>Your Lucky Spin UGX player dashboard.</p>
 </section>
 
