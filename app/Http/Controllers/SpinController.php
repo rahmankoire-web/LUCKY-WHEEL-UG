@@ -1,8 +1,12 @@
 <?php
+
+namespace App\Http\Controllers;
+
 use App\Models\SpinRecord;
 use Illuminate\Support\Facades\Auth;
-namespace App\Http\Controllers;
 use Illuminate\Http\Request;
+use App\Http\Controllers\Controller;
+
 class SpinController extends Controller
 {
     public function play(Request $request)
