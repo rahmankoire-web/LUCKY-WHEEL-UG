@@ -9,6 +9,11 @@ use App\Http\Controllers\Controller;
 
 class SpinController extends Controller
 {
+    public function index()
+    {
+        $balance = (int) session('demo_balance', 10000);
+        return view('game', ['balance' => $balance]);
+    }
     public function play(Request $request)
     {
         return $this->spin($request);
