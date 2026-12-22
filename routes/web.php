@@ -82,3 +82,34 @@ Route::post('/referral/reward', function (Illuminate\Http\Request $request) {
     }
     return response()->json(['success' => true, 'amount' => $amount, 'new_balance' => $user->balance ?? 0]);
 })->middleware('auth');
+
+// ===== REFERRAL JOIN-BASED SYSTEM =====
+// 1. Save ref when someone clicks a referral link
+Route::middleware('web')->get('/ref-capture', function() { return redirect('/'); });
+// Save ref on every web request
+app()->make(Illuminate\Contracts\Http\Kernel::class)->prependMiddleware(function($request, $next){
+    if($request->query('ref')){
+        session(['referral_code' => $request->query('ref'), 'referral_type' => $request->query('type', 'friend')]);
+    }
+    return $next($request);
+});
+// 2. When new user registers, reward the referrer
+Illuminate\Support\Facades\Event::listen(Illuminate\Auth\Events\Registered::class, function($event){
+    $code = session('referral_code');
+    $type = session('referral_type', 'friend');
+    if(!$code) return;
+    // Code is NAME + 123, e.g. JAMES123 -> JAMES
+    $namePart = preg_replace('/123$/', '', strtoupper($code));
+    $referrer = App\Models\User::all()->first(function($u) use ($namePart){
+        $clean = strtoupper(preg_replace('/[^A-Z0-9]/','', $u->name ?? ''));
+        return $clean === $namePart;
+    });
+    if(!$referrer) return;
+    if($referrer->id === $event->user->id) return; // can't refer self
+    $amount = $type === 'group' ? 15000 : 5000;
+    try { $referrer->increment('balance', $amount); } catch (Exception $e) {
+        if(isset($referrer->balance)){ $referrer->balance = ($referrer->balance ?? 0) + $amount; $referrer->save(); }
+    }
+    // Clear so it doesn't pay twice
+    session()->forget(['referral_code','referral_type']);
+});

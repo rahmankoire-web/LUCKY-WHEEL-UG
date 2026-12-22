@@ -39,16 +39,15 @@ function setBet(amount, btn){
 let myName = "{{ auth()->user()->name ?? 'PLAYER' }}";
 let cleanName = myName.toUpperCase().replace(/[^A-Z0-9]/g,'');
 let myCode = cleanName + '123';
-let myLink = window.location.origin + '/?ref=' + myCode;
+let myLink = window.location.origin + '/?ref=' + myCode + '&type=friend';
 document.getElementById('refLink').value = myLink;
 let params = new URLSearchParams(window.location.search);
 if(params.get('ref')){localStorage.setItem('referred_by', params.get('ref'));}
 function copyRef(){navigator.clipboard.writeText(document.getElementById('refLink').value); alert('Link copied!');}
 function shareWhatsApp(type){
-let link=document.getElementById('refLink').value;
-let reward=type==='group'?'15,000':'5,000';
-let text=type==='group' ? 'Hey group! Join me on Lucky Wheels UG demo! '+link : 'Hey! Join me on Lucky Wheels UG demo! '+link;
-fetch('/referral/reward', {method:'POST', headers:{'Content-Type':'application/json','X-CSRF-TOKEN': document.querySelector('meta[name=\"csrf-token\"]') ? document.querySelector('meta[name=\"csrf-token\"]').content : ''}, body: JSON.stringify({type: type})}).then(r=>r.json()).then(data=>{ alert('You earned UGX '+reward+' demo credits! New balance: UGX ' + (data.new_balance || '')); location.reload(); }).catch(e=>{ alert('You earned UGX '+reward+' demo credits!'); });
+let link = window.location.origin + '/?ref=' + myCode + '&type=' + type;
+document.getElementById('refLink').value = link;
+let text = type==='group' ? 'Hey group! Join me on Lucky Wheels UG! ' + link + ' (I get 15,000 when you join)' : 'Hey! Join me on Lucky Wheels UG! ' + link + ' (I get 5,000 when you join)';
 window.open('https://wa.me/?text='+encodeURIComponent(text));
 }
 </script>
