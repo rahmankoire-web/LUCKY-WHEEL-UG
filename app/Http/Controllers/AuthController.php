@@ -90,7 +90,7 @@ class AuthController extends Controller
             ->take(5)
             ->get();
 
-        return view('dashboard', compact(
+        return view('dashboard', ['balance' => session('demo_balance', 10000)], compact(
             'user',
             'totalSpins',
             'totalRewards',
