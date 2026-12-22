@@ -1,12 +1,23 @@
 <!DOC
-<div style="text-align:center;margin:12px 0;">
-<label style="color:#fbbf24;font-weight:bold;">PLACE YOUR BET</label><br>
-<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:8px;">
-<label><input type="radio" name="bet_choice" value="500" onclick="document.getElementById('bet_hidden').value=500"> 500</label>
-<label><input type="radio" name="bet_choice" value="1000" checked onclick="document.getElementById('bet_hidden').value=1000"> 1,000</label>
-<label><input type="radio" name="bet_choice" value="2000" onclick="document.getElementById('bet_hidden').value=2000"> 2,000</label>
-<label><input type="radio" name="bet_choice" value="5000" onclick="document.getElementById('bet_hidden').value=5000"> 5,000</label>
-<label><input type="radio" name="bet_choice" value="10000" onclick="document.getElementById('bet_hidden').value=10000"> 10,000</label>
+<div style="text-align:center;margin:14px 0;">
+<div style="color:#fbbf24;font-weight:bold;letter-spacing:1px;margin-bottom:8px;">PLACE YOUR BET</div>
+<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+<button type="button" class="bet-btn" data-bet="500" onclick="setBet(500,this)" style="padding:10px 14px;border:2px solid #fbbf24;border-radius:10px;background:#1a1a1a;color:#fff;font-weight:bold;cursor:pointer;">UGX 500</button>
+<button type="button" class="bet-btn" data-bet="1000" onclick="setBet(1000,this)" style="padding:10px 14px;border:2px solid #fbbf24;border-radius:10px;background:#fbbf24;color:#000;font-weight:bold;cursor:pointer;">UGX 1,000</button>
+<button type="button" class="bet-btn" data-bet="2000" onclick="setBet(2000,this)" style="padding:10px 14px;border:2px solid #fbbf24;border-radius:10px;background:#1a1a1a;color:#fff;font-weight:bold;cursor:pointer;">UGX 2,000</button>
+<button type="button" class="bet-btn" data-bet="5000" onclick="setBet(5000,this)" style="padding:10px 14px;border:2px solid #fbbf24;border-radius:10px;background:#1a1a1a;color:#fff;font-weight:bold;cursor:pointer;">UGX 5,000</button>
+<button type="button" class="bet-btn" data-bet="10000" onclick="setBet(10000,this)" style="padding:10px 14px;border:2px solid #fbbf24;border-radius:10px;background:#1a1a1a;color:#fff;font-weight:bold;cursor:pointer;">UGX 10,000</button>
+</div>
+<div id="bet-display" style="margin-top:8px;color:#fff;font-size:14px;">Selected Bet: <b style="color:#fbbf24;">UGX 1,000</b></div>
+<input type="hidden" id="bet_hidden" name="bet_amount" value="1000">
+<script>
+function setBet(amount, btn){
+  document.getElementById('bet_hidden').value = amount;
+  document.getElementById('bet-display').innerHTML = 'Selected Bet: <b style="color:#fbbf24;">UGX ' + amount.toLocaleString() + '</b>';
+  document.querySelectorAll('.bet-btn').forEach(b => { b.style.background='#1a1a1a'; b.style.color='#fff'; });
+  btn.style.background='#fbbf24'; btn.style.color='#000';
+}
+</script>
 </div>TYP
 </form>
 </nav>
