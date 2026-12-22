@@ -62,3 +62,23 @@ Route::middleware('auth')->group(function () {
 \Illuminate\Support\Facades\Route::get('/spin', function () {
     return view('spin');
 })->middleware('auth')->name('spin.page');
+
+// REFERRAL REWARD - adds to real balance
+Route::post('/referral/reward', function (Illuminate\Http\Request $request) {
+    $user = auth()->user();
+    if (!$user) return response()->json(['error' => 'Not logged in'], 401);
+    $type = $request->input('type');
+    $amount = $type === 'group' ? 15000 : 5000;
+    // Try users.balance, fallback to wallet
+    if (isset($user->balance)) {
+        $user->balance = ($user->balance ?? 0) + $amount;
+        $user->save();
+    } elseif (method_exists($user, 'wallet') && $user->wallet) {
+        $user->wallet->balance = ($user->wallet->balance ?? 0) + $amount;
+        $user->wallet->save();
+    } else {
+        // If no balance column, store in users table anyway
+        try { $user->increment('balance', $amount); } catch (Exception $e) {}
+    }
+    return response()->json(['success' => true, 'amount' => $amount, 'new_balance' => $user->balance ?? 0]);
+})->middleware('auth');

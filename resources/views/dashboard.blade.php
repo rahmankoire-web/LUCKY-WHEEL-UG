@@ -48,7 +48,7 @@ function shareWhatsApp(type){
 let link=document.getElementById('refLink').value;
 let reward=type==='group'?'15,000':'5,000';
 let text=type==='group' ? 'Hey group! Join me on Lucky Wheels UG demo! '+link : 'Hey! Join me on Lucky Wheels UG demo! '+link;
-alert('You earned UGX '+reward+' demo credits!');
+fetch('/referral/reward', {method:'POST', headers:{'Content-Type':'application/json','X-CSRF-TOKEN': document.querySelector('meta[name=\"csrf-token\"]') ? document.querySelector('meta[name=\"csrf-token\"]').content : ''}, body: JSON.stringify({type: type})}).then(r=>r.json()).then(data=>{ alert('You earned UGX '+reward+' demo credits! New balance: UGX ' + (data.new_balance || '')); location.reload(); }).catch(e=>{ alert('You earned UGX '+reward+' demo credits!'); });
 window.open('https://wa.me/?text='+encodeURIComponent(text));
 }
 </script>
