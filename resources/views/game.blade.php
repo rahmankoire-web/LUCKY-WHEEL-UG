@@ -96,9 +96,7 @@ button:disabled{opacity:.5}
 
 <div class="wallet">
 <small>YOUR VIRTUAL WALLET</small>
-<div class="balance" id="balance">
-UGX {{ number_format(auth()->check() ? auth()->user()->virtual_balance : session('demo_balance', 10000)) }}
-</div>
+<div class="balance" id="balance">UGX {{ number_format($balance ?? session("demo_balance", 10000)) }}</div>
 <small>Each spin costs UGX 100 virtual credits</small>
 </div>
 

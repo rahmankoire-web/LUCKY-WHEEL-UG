@@ -45,6 +45,9 @@ class SpinController extends Controller
         } else {
             $msg = "BIG WIN! You won UGX " . number_format($payout) . " from a UGX " . number_format($bet) . " bet! (" . $mult . "x)";
         }
+        if ($request->ajax() || $request->wantsJson()) {
+            return response()->json(['balance' => $balance, 'payout' => $payout, 'mult' => $mult, 'message' => $msg, 'bet' => $bet]);
+        }
         return redirect()->back()->with('message', $msg)->with('spin_reward', $payout)->with('spin_bet', $bet)->with('spin_mult', $mult);
     }
 }
