@@ -1,12 +1,6 @@
 <?php
-use App
-        // Save to Spin History so it tabulates on Dashboard
-        SpinRecord::create([
-            'user_id' => $user->id,
-            'spin_cost' => $bet,
-            'reward' => $payout,
-            'result' => $payout > 0 ? 'Win' : 'Loss',
-        ]);\Models\SpinRecord;
+use App\Models\SpinRecord;
+use Illuminate\Support\Facades\Auth;
 namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 class SpinController extends Controller
@@ -37,6 +31,7 @@ class SpinController extends Controller
         $payout = (int) ($bet * $mult);
         $balance += $payout;
         session(['demo_balance' => $balance]);
+        SpinRecord::create(['user_id' => Auth::id() ?? 1, 'spin_cost' => $bet, 'reward' => $payout, 'result' => $payout > 0 ? 'Win' : 'Loss']);
         if ($mult == 0) {
             $msg = "You lost UGX " . number_format($bet) . ". Try again!";
         } elseif ($mult < 1) {
