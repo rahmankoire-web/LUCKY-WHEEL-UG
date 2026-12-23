@@ -123,5 +123,5 @@ form.addEventListener('submit', function () {
     wheel.style.transform = 'rotate(1800deg)';
 });
 </script>
-</body>
+<div style="text-align:center; padding:20px; background:#f8f8f8; margin-top:40px;"><p style="font-size:12px; color:#888;">Demo Game - No Real Money</p><a href="/admin" style="display:inline-block; background:#111; color:#fff; padding:10px 20px; border-radius:8px; text-decoration:none; font-weight:bold;">Admin Dashboard</a></div></body>
 </html>
