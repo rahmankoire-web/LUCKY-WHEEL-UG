@@ -90,19 +90,7 @@ footer a{margin-left:15px;color:#e6c477}
 
 <main>
 <section class="hero">
-<div>
-<div class="tag">WELCOME TO LUCKY SPIN US$</div>
-<h1>SPIN YOUR WAY TO <span>EXCITEMENT.</span></h1>
-<p>Enjoy a colourful virtual spinning experience. Create your player account, explore the game and enjoy virtual US$ credits in a demo environment.</p>
-<!-- LAUNCH PROMO BANNER -->
-<div style="margin:20px auto 0;max-width:540px;background:linear-gradient(135deg,#4C1D95 0%,#7C3AED 30%,#EC4899 65%,#F59E0B 100%);border:2px solid rgba(255,255,255,0.9);border-radius:18px;padding:16px 18px;text-align:center;box-shadow:0 10px 35px rgba(124,58,237,0.6),0 0 0 3px rgba(255,215,0,0.35);color:#fff;">
-  <div style="font-weight:900;font-size:17px;letter-spacing:0.5px;">✨ 🔥 LAUNCH PROMO: PLAY NOW, WIN VIRTUAL CREDITS! 💰</div>
-  <div style="font-size:14.5px;line-height:1.6;margin-top:8px;font-weight:600;">
-    Reach <span style="background:#FFD700;color:#000;padding:2px 8px;border-radius:20px;font-weight:900;">US$ 500,000</span> credits = Get <span style="background:#fff;color:#16A34A;padding:2px 8px;border-radius:20px;font-weight:900;">US$ 50,000 REAL CASH</span> at month end!<br>
-    <b>US$ 1,000,000 = US$ 100,000 CASH</b> - and so on! The more you stack, the more you cash out!
-  </div>
-  <div style="font-size:12.5px;margin-top:10px;background:rgba(0,0,0,0.45);color:#FFD700;display:inline-block;padding:6px 14px;border-radius:20px;font-weight:800;border:1px solid rgba(255,215,0,0.6);">⏳ Demo Game - Virtual Credits Only - Build your balance NOW! 🚀</div>
-</div>
+
 
 <div class="actions">
 @auth
@@ -187,5 +175,37 @@ footer a{margin-left:15px;color:#e6c477}
 <a href="{{ url('/login') }}">Login</a>
 </div>
 </footer>
-</body>
+
+<script>
+/* LUCKY_REMOVE_LAUNCH_PROMO */
+(function () {
+    function removeLaunchPromo() {
+        const elements = Array.from(document.querySelectorAll('body *'));
+
+        const matches = elements.filter(el => {
+            const t = (el.innerText || '').toUpperCase();
+            return (
+                (t.includes('LAUNCH PROMO') ||
+                 t.includes('WIN VIRTUAL CREDITS')) &&
+                (t.includes('500,000') || t.includes('REAL CASH'))
+            );
+        });
+
+        matches.sort((a, b) =>
+            (a.innerText || '').length - (b.innerText || '').length
+        );
+
+        if (matches.length) {
+            matches[0].remove();
+        }
+    }
+
+    removeLaunchPromo();
+    new MutationObserver(removeLaunchPromo).observe(
+        document.body,
+        {childList: true, subtree: true}
+    );
+})();
+</script>
+\n</body>
 </html>
