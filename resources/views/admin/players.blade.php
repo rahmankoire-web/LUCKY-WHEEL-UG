@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Player Management | Lucky Spin UGX</title>
+<title>Player Management | Lucky Spin US$</title>
 
 <style>
 * {box-sizing:border-box}
@@ -81,7 +81,7 @@ form.inline {display:inline}
 <body>
 
 <header>
-    <h2>LUCKY SPIN UGX</h2>
+    <h2>LUCKY SPIN US$</h2>
     <p>Administrator | Player Management</p>
 </header>
 
@@ -141,7 +141,7 @@ form.inline {display:inline}
                     <td>{{ $player->email }}</td>
 
                     <td>
-                        {{ number_format($player->virtual_balance) }} UGX
+                        {{ number_format($player->virtual_balance) }} US$
                     </td>
 
                     <td>

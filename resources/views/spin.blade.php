@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lucky Spin UGX - Spin Game</title>
+<title>Lucky Spin US$ - Spin Game</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Arial,sans-serif;background:#080b12;color:white;min-height:100vh}
@@ -42,7 +42,7 @@ footer{text-align:center;color:var(--muted);padding:30px;font-size:12px}
 <body>
 
 <header>
-<a class="logo" href="/">LUCKY SPIN UGX</a>
+<a class="logo" href="/">LUCKY SPIN US$</a>
 <nav>
 <a href="{{ url('/') }}">Home</a>
 <a href="{{ url('/dashboard') }}">Dashboard</a>
@@ -59,7 +59,7 @@ footer{text-align:center;color:var(--muted);padding:30px;font-size:12px}
 
 <div class="balance">
 <small>YOUR AVAILABLE VIRTUAL BALANCE</small>
-<strong>UGX {{ number_format(auth()->user()->virtual_balance ?? 0) }}</strong>
+<strong>US$ {{ number_format(auth()->user()->virtual_balance ?? 0) }}</strong>
 </div>
 
 <section class="game">
@@ -88,7 +88,7 @@ footer{text-align:center;color:var(--muted);padding:30px;font-size:12px}
 @endif
 
 @if(session('reward') !== null)
-<div class="result">Virtual reward: UGX {{ number_format((int) session('reward')) }}</div>
+<div class="result">Virtual reward: US$ {{ number_format((int) session('reward')) }}</div>
 @endif
 
 @if(session('result'))
@@ -110,7 +110,7 @@ footer{text-align:center;color:var(--muted);padding:30px;font-size:12px}
 </div>
 </main>
 
-<footer>Lucky Spin UGX © {{ date('Y') }}. Virtual demo credits only.</footer>
+<footer>Lucky Spin US$ © {{ date('Y') }}. Virtual demo credits only.</footer>
 
 <script>
 const form = document.getElementById('spinForm');

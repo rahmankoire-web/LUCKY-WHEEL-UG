@@ -2,18 +2,18 @@
 <div style="text-align:center;margin:14px 0;">
 <div style="color:#fbbf24;font-weight:bold;letter-spacing:1px;margin-bottom:8px;">PLACE YOUR BET</div>
 <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
-<button type="button" class="bet-btn" data-bet="500" onclick="setBet(500,this)" style="padding:10px 14px;border:2px solid #fbbf24;border-radius:10px;background:#1a1a1a;color:#fff;font-weight:bold;cursor:pointer;">UGX 500</button>
-<button type="button" class="bet-btn" data-bet="1000" onclick="setBet(1000,this)" style="padding:10px 14px;border:2px solid #fbbf24;border-radius:10px;background:#fbbf24;color:#000;font-weight:bold;cursor:pointer;">UGX 1,000</button>
-<button type="button" class="bet-btn" data-bet="2000" onclick="setBet(2000,this)" style="padding:10px 14px;border:2px solid #fbbf24;border-radius:10px;background:#1a1a1a;color:#fff;font-weight:bold;cursor:pointer;">UGX 2,000</button>
-<button type="button" class="bet-btn" data-bet="5000" onclick="setBet(5000,this)" style="padding:10px 14px;border:2px solid #fbbf24;border-radius:10px;background:#1a1a1a;color:#fff;font-weight:bold;cursor:pointer;">UGX 5,000</button>
-<button type="button" class="bet-btn" data-bet="10000" onclick="setBet(10000,this)" style="padding:10px 14px;border:2px solid #fbbf24;border-radius:10px;background:#1a1a1a;color:#fff;font-weight:bold;cursor:pointer;">UGX 10,000</button>
+<button type="button" class="bet-btn" data-bet="500" onclick="setBet(500,this)" style="padding:10px 14px;border:2px solid #fbbf24;border-radius:10px;background:#1a1a1a;color:#fff;font-weight:bold;cursor:pointer;">US$ 500</button>
+<button type="button" class="bet-btn" data-bet="1000" onclick="setBet(1000,this)" style="padding:10px 14px;border:2px solid #fbbf24;border-radius:10px;background:#fbbf24;color:#000;font-weight:bold;cursor:pointer;">US$ 1,000</button>
+<button type="button" class="bet-btn" data-bet="2000" onclick="setBet(2000,this)" style="padding:10px 14px;border:2px solid #fbbf24;border-radius:10px;background:#1a1a1a;color:#fff;font-weight:bold;cursor:pointer;">US$ 2,000</button>
+<button type="button" class="bet-btn" data-bet="5000" onclick="setBet(5000,this)" style="padding:10px 14px;border:2px solid #fbbf24;border-radius:10px;background:#1a1a1a;color:#fff;font-weight:bold;cursor:pointer;">US$ 5,000</button>
+<button type="button" class="bet-btn" data-bet="10000" onclick="setBet(10000,this)" style="padding:10px 14px;border:2px solid #fbbf24;border-radius:10px;background:#1a1a1a;color:#fff;font-weight:bold;cursor:pointer;">US$ 10,000</button>
 </div>
-<div id="bet-display" style="margin-top:8px;color:#fff;font-size:14px;">Selected Bet: <b style="color:#fbbf24;">UGX 1,000</b></div>
+<div id="bet-display" style="margin-top:8px;color:#fff;font-size:14px;">Selected Bet: <b style="color:#fbbf24;">US$ 1,000</b></div>
 <input type="hidden" id="bet_hidden" name="bet_amount" value="1000">
 <script>
 function setBet(amount, btn){
   document.getElementById('bet_hidden').value = amount;
-  document.getElementById('bet-display').innerHTML = 'Selected Bet: <b style="color:#fbbf24;">UGX ' + amount.toLocaleString() + '</b>';
+  document.getElementById('bet-display').innerHTML = 'Selected Bet: <b style="color:#fbbf24;">US$ ' + amount.toLocaleString() + '</b>';
   document.querySelectorAll('.bet-btn').forEach(b => { b.style.background='#1a1a1a'; b.style.color='#fff'; });
   btn.style.background='#fbbf24'; btn.style.color='#000';
 }
@@ -31,8 +31,8 @@ function setBet(amount, btn){
 <b>Invite Friends & Earn</b><br><small>Share your link, get rewarded in demo credits</small><br><br>
 <input id="refLink" readonly value="" style="width:100%;padding:8px;border-radius:8px;border:1px solid #ccc;text-align:center;"><br><br>
 <button onclick="copyRef()" style="background:#FFB300;border:none;padding:10px 16px;border-radius:20px;font-weight:bold;width:100%;margin-bottom:8px;">Copy Link</button>
-<button onclick="shareWhatsApp('group')" style="background:#25D366;color:white;border:none;padding:12px 16px;border-radius:20px;font-weight:bold;width:100%;margin-bottom:8px;">Share to WhatsApp GROUP - Earn UGX 15,000</button>
-<button onclick="shareWhatsApp('friend')" style="background:#075E54;color:white;border:none;padding:12px 16px;border-radius:20px;font-weight:bold;width:100%;">Share to FRIEND - Earn UGX 5,000</button>
+<button onclick="shareWhatsApp('group')" style="background:#25D366;color:white;border:none;padding:12px 16px;border-radius:20px;font-weight:bold;width:100%;margin-bottom:8px;">Share to WhatsApp GROUP - Earn US$ 15,000</button>
+<button onclick="shareWhatsApp('friend')" style="background:#075E54;color:white;border:none;padding:12px 16px;border-radius:20px;font-weight:bold;width:100%;">Share to FRIEND - Earn US$ 5,000</button>
 <p style="font-size:12px;color:#666;margin-top:8px;">Your code: {{ strtoupper(preg_replace('/[^A-Z0-9]/','', auth()->user()->name ?? 'PLAYER')) }}123 | Demo credits only</p>
 </div>
 <script>
@@ -52,12 +52,12 @@ window.open('https://wa.me/?text='+encodeURIComponent(text));
 }
 </script>
 , {{ auth()->user()->name }}!</h1>
-<p>Your Lucky Spin UGX player dashboard.</p>
+<p>Your Lucky Spin US$ player dashboard.</p>
 </section>
 
 <section class="balance">
 <small>YOUR VIRTUAL WALLET BALANCE</small>
-<h2>UGX {{ number_format(auth()->user()->virtual_balance ?? 0) }}</h2>
+<h2>US$ {{ number_format(auth()->user()->virtual_balance ?? 0) }}</h2>
 <small>Demo credits only — no real-money value.</small>
 </section>
 
@@ -73,11 +73,11 @@ window.open('https://wa.me/?text='+encodeURIComponent(text));
 
 <div class="stat">
 <p>Total Virtual Rewards</p>
-<strong>UGX {{ number_format($totalRewards ?? 0) }}</strong>
+<strong>US$ {{ number_format($totalRewards ?? 0) }}</strong>
 </div>
 <div class="stat">
 <p>Total Virtual Credits Spent</p>
-<strong>UGX {{ number_format($totalSpent ?? 0) }}</strong>
+<strong>US$ {{ number_format($totalSpent ?? 0) }}</strong>
 </div>
 </section>
 
@@ -126,8 +126,8 @@ window.open('https://wa.me/?text='+encodeURIComponent(text));
 @foreach($recentSpins as $spin)
 <tr>
 <td>{{ $spin->created_at?->format('d M Y') }}</td>
-<td>UGX {{ number_format($spin->spin_cost ?? 0) }}</td>
-<td>UGX {{ number_format($spin->reward ?? 0) }}</td>
+<td>US$ {{ number_format($spin->spin_cost ?? 0) }}</td>
+<td>US$ {{ number_format($spin->reward ?? 0) }}</td>
 <td>{{ $spin->result ?? 'Completed' }}</td>
 </tr>
 @endforeach
@@ -142,7 +142,7 @@ window.open('https://wa.me/?text='+encodeURIComponent(text));
 </main>
 
 <footer>
-Lucky Spin UGX © {{ date('Y') }}. Virtual demo credits only.
+Lucky Spin US$ © {{ date('Y') }}. Virtual demo credits only.
 </footer>
 
 
@@ -153,7 +153,7 @@ Lucky Spin UGX © {{ date('Y') }}. Virtual demo credits only.
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Player Dashboard | Lucky Spin UGX</title>
+<title>Player Dashboard | Lucky Spin US$</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Arial,sans-serif;background:#080b12;color:white;line-height:1.6}
@@ -199,7 +199,7 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
 <body>
 
 <header>
-<a class="logo" href="/">LUCKY SPIN UGX</a>
+<a class="logo" href="/">LUCKY SPIN US$</a>
 <nav>
 <a href="/">Home</a>
 <a href="{{ url('/dashboard') }}">Dashboard</a>

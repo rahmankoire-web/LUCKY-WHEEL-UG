@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Login - Lucky Spin UGX</title>
+<title>Login - Lucky Spin US$</title>
 <style>
 body{background:#10133e;color:white;font-family:Arial;padding:20px}
 .box{max-width:420px;margin:45px auto;background:#ffffff18;padding:25px;border-radius:18px}

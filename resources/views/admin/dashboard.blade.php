@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lucky Spin UGX | Admin Dashboard</title>
+<title>Lucky Spin US$ | Admin Dashboard</title>
 
 <style>
 * { box-sizing:border-box; }
@@ -91,7 +91,7 @@ th { background:#f8fafc; }
 <header>
     <div class="top">
         <div>
-            <h2>LUCKY SPIN UGX</h2>
+            <h2>LUCKY SPIN US$</h2>
             <p>Administrator Control Centre</p>
         </div>
 
@@ -121,12 +121,12 @@ th { background:#f8fafc; }
 
     <div class="card">
         <small>Virtual Rewards Issued</small>
-        <h2>{{ number_format($totalRewards) }} UGX</h2>
+        <h2>{{ number_format($totalRewards) }} US$</h2>
     </div>
 
     <div class="card">
         <small>Total Player Balances</small>
-        <h2>{{ number_format($totalBalance) }} UGX</h2>
+        <h2>{{ number_format($totalBalance) }} US$</h2>
     </div>
 
 </div>
@@ -151,7 +151,7 @@ th { background:#f8fafc; }
     <td>{{ $player->id }}</td>
     <td>{{ $player->name }}</td>
     <td>{{ $player->email }}</td>
-    <td>{{ number_format($player->virtual_balance) }} UGX</td>
+    <td>{{ number_format($player->virtual_balance) }} US$</td>
     <td>{{ $player->created_at }}</td>
 </tr>
 @empty
@@ -179,8 +179,8 @@ th { background:#f8fafc; }
 @forelse($history as $spin)
 <tr>
     <td>{{ $spin->player_name ?? 'Unknown' }}</td>
-    <td>{{ number_format($spin->spin_cost) }} UGX</td>
-    <td>{{ number_format($spin->reward) }} UGX</td>
+    <td>{{ number_format($spin->spin_cost) }} US$</td>
+    <td>{{ number_format($spin->reward) }} US$</td>
     <td><span class="badge">{{ $spin->result }}</span></td>
     <td>{{ $spin->created_at }}</td>
 </tr>

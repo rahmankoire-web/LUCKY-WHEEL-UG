@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Game History | Lucky Spin UGX</title>
+<title>Game History | Lucky Spin US$</title>
 <style>
 body{margin:0;background:#0c1030;color:white;font-family:Arial}
 header{text-align:center;padding:20px;background:#1c1647}
@@ -21,7 +21,7 @@ small{color:#ccc}
 </head>
 <body>
 <header>
-<h1>👑 LUCKY SPIN UGX</h1>
+<h1>👑 LUCKY SPIN US$</h1>
 <p>MY GAME HISTORY</p>
 </header>
 
@@ -42,8 +42,8 @@ small{color:#ccc}
 @forelse($spins as $spin)
 <tr>
 <td>{{ $spin->created_at->format('d M Y H:i') }}</td>
-<td>UGX {{ number_format($spin->spin_cost) }}</td>
-<td class="green">UGX {{ number_format($spin->reward) }}</td>
+<td>US$ {{ number_format($spin->spin_cost) }}</td>
+<td class="green">US$ {{ number_format($spin->reward) }}</td>
 </tr>
 @empty
 <tr>

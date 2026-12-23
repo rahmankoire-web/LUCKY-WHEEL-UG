@@ -4,8 +4,8 @@
     <meta name="google-site-verification" content="vgdTO0jW19yft9paP3SjkgEuI34HOtozi8ct1NY9mz4" />
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Welcome to Lucky Spin UGX, a virtual-credit spinning game experience.">
-<title>Lucky Spin UGX | Play for Fun</title>
+<meta name="description" content="Welcome to Lucky Spin US$, a virtual-credit spinning game experience.">
+<title>Lucky Spin US$ | Play for Fun</title>
 
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -70,7 +70,7 @@ footer a{margin-left:15px;color:#e6c477}
 
 <body>
 <header>
-<a class="logo" href="/">LUCKY <span>SPIN</span> UGX</a>
+<a class="logo" href="/">LUCKY <span>SPIN</span> US$</a>
 <button class="menu" onclick="document.querySelector('nav').classList.toggle('open')" aria-label="Open menu">☰</button>
 <nav>
 <a href="/">Home</a>
@@ -91,15 +91,15 @@ footer a{margin-left:15px;color:#e6c477}
 <main>
 <section class="hero">
 <div>
-<div class="tag">WELCOME TO LUCKY SPIN UGX</div>
+<div class="tag">WELCOME TO LUCKY SPIN US$</div>
 <h1>SPIN YOUR WAY TO <span>EXCITEMENT.</span></h1>
-<p>Enjoy a colourful virtual spinning experience. Create your player account, explore the game and enjoy virtual UGX credits in a demo environment.</p>
+<p>Enjoy a colourful virtual spinning experience. Create your player account, explore the game and enjoy virtual US$ credits in a demo environment.</p>
 <!-- LAUNCH PROMO BANNER -->
 <div style="margin:20px auto 0;max-width:540px;background:linear-gradient(135deg,#4C1D95 0%,#7C3AED 30%,#EC4899 65%,#F59E0B 100%);border:2px solid rgba(255,255,255,0.9);border-radius:18px;padding:16px 18px;text-align:center;box-shadow:0 10px 35px rgba(124,58,237,0.6),0 0 0 3px rgba(255,215,0,0.35);color:#fff;">
   <div style="font-weight:900;font-size:17px;letter-spacing:0.5px;">✨ 🔥 LAUNCH PROMO: PLAY NOW, WIN VIRTUAL CREDITS! 💰</div>
   <div style="font-size:14.5px;line-height:1.6;margin-top:8px;font-weight:600;">
-    Reach <span style="background:#FFD700;color:#000;padding:2px 8px;border-radius:20px;font-weight:900;">UGX 500,000</span> credits = Get <span style="background:#fff;color:#16A34A;padding:2px 8px;border-radius:20px;font-weight:900;">UGX 50,000 REAL CASH</span> at month end!<br>
-    <b>UGX 1,000,000 = UGX 100,000 CASH</b> - and so on! The more you stack, the more you cash out!
+    Reach <span style="background:#FFD700;color:#000;padding:2px 8px;border-radius:20px;font-weight:900;">US$ 500,000</span> credits = Get <span style="background:#fff;color:#16A34A;padding:2px 8px;border-radius:20px;font-weight:900;">US$ 50,000 REAL CASH</span> at month end!<br>
+    <b>US$ 1,000,000 = US$ 100,000 CASH</b> - and so on! The more you stack, the more you cash out!
   </div>
   <div style="font-size:12.5px;margin-top:10px;background:rgba(0,0,0,0.45);color:#FFD700;display:inline-block;padding:6px 14px;border-radius:20px;font-weight:800;border:1px solid rgba(255,215,0,0.6);">⏳ Demo Game - Virtual Credits Only - Build your balance NOW! 🚀</div>
 </div>
@@ -132,7 +132,7 @@ footer a{margin-left:15px;color:#e6c477}
 <div class="feature">
 <div class="symbol">💰</div>
 <h3>Virtual Wallet</h3>
-<p>View your virtual UGX balance and keep track of your game activity.</p>
+<p>View your virtual US$ balance and keep track of your game activity.</p>
 </div>
 <div class="feature">
 <div class="symbol">📊</div>
@@ -177,10 +177,10 @@ footer a{margin-left:15px;color:#e6c477}
 </section>
 </main>
 
-<div class="notice">Demo entertainment only. All UGX credits and rewards are virtual and have no real-money value. No real-money deposits or payouts are offered.</div>
+<div class="notice">Demo entertainment only. All US$ credits and rewards are virtual and have no real-money value. No real-money deposits or payouts are offered.</div>
 
 <footer>
-<div>© {{ date('Y') }} Lucky Spin UGX. All rights reserved.</div>
+<div>© {{ date('Y') }} Lucky Spin US$. All rights reserved.</div>
 <div>
 <a href="#features">Features</a>
 <a href="#how">How to Play</a>

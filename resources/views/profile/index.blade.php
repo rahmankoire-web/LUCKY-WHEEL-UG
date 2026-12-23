@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>My Profile - Lucky Spin UGX</title>
+<title>My Profile - Lucky Spin US$</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:#101827;color:#fff}
@@ -24,7 +24,7 @@ small{color:#b8c5d8}
 </head>
 <body>
 <header>
-<strong>LUCKY SPIN UGX</strong>
+<strong>LUCKY SPIN US$</strong>
 <nav>
 <a href="{{ url('/dashboard') }}">Dashboard</a>
 <a href="{{ url('/history') }}">Spin History</a>
@@ -52,7 +52,7 @@ small{color:#b8c5d8}
 <div class="card">
 <h2>Account Overview</h2>
 <p>Virtual balance</p>
-<div class="balance">UGX {{ number_format($user->virtual_balance ?? 0) }}</div>
+<div class="balance">US$ {{ number_format($user->virtual_balance ?? 0) }}</div>
 <p><small>Member since: {{ $user->created_at?->format('d M Y') ?? 'Not available' }}</small></p>
 </div>
 
